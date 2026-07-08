@@ -1,0 +1,41 @@
+name: visionflow
+description: "VisionFlow — assistente inteligente para profissionais de marketing audiovisual."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Gerenciamento de estado
+  flutter_riverpod: ^2.6.1
+
+  # Navegação declarativa
+  go_router: ^15.1.2
+
+  # Tipografia premium
+  google_fonts: ^6.2.1
+
+  # Gráficos do dashboard
+  fl_chart: ^0.70.2
+
+  # Datas/formatação
+  intl: ^0.20.2
+
+  # Ids únicos para entidades locais
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
