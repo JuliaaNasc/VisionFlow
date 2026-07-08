@@ -55,6 +55,12 @@ const List<NavItem> kPrimaryNavItems = [
 /// navegação lateral completa em telas largas.
 const List<NavItem> kSecondaryNavItems = [
   NavItem(
+    path: '/teleprompter',
+    label: 'Teleprompter',
+    icon: Icons.chrome_reader_mode_outlined,
+    selectedIcon: Icons.chrome_reader_mode_rounded,
+  ),
+  NavItem(
     path: '/financial',
     label: 'Financeiro',
     icon: Icons.payments_outlined,

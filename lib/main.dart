@@ -32,6 +32,10 @@ class VisionFlowApp extends ConsumerWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
+      // Interpola as cores suavemente ao alternar claro/escuro em vez de
+      // trocar de forma seca.
+      themeAnimationDuration: AppDurations.medium,
+      themeAnimationCurve: Curves.easeInOut,
       routerConfig: router,
     );
   }

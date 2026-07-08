@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../shared/widgets/animated_state_switcher.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../shared/widgets/module_scaffold.dart';
 import '../providers/equipment_provider.dart';
@@ -70,23 +71,26 @@ class _EquipmentPageState extends ConsumerState<EquipmentPage>
             child: TabBarView(
               controller: _tabController,
               children: [
-                equipment.isEmpty
-                    ? const EmptyState(
-                        icon: Icons.camera_alt_outlined,
-                        title: 'Nenhum equipamento cadastrado',
-                        message:
-                            'Cadastre suas câmeras, lentes e acessórios para\ncontrolar manutenção e garantia.',
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.only(top: 16),
-                        itemCount: equipment.length,
-                        itemBuilder: (context, index) => EquipmentTile(
-                          item: equipment[index],
-                          onDelete: () => ref
-                              .read(equipmentProvider.notifier)
-                              .remove(equipment[index].id),
+                AnimatedStateSwitcher(
+                  stateKey: equipment.isEmpty,
+                  child: equipment.isEmpty
+                      ? const EmptyState(
+                          icon: Icons.camera_alt_outlined,
+                          title: 'Nenhum equipamento cadastrado',
+                          message:
+                              'Cadastre suas câmeras, lentes e acessórios para\ncontrolar manutenção e garantia.',
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.only(top: 16),
+                          itemCount: equipment.length,
+                          itemBuilder: (context, index) => EquipmentTile(
+                            item: equipment[index],
+                            onDelete: () => ref
+                                .read(equipmentProvider.notifier)
+                                .remove(equipment[index].id),
+                          ),
                         ),
-                      ),
+                ),
                 const Padding(
                   padding: EdgeInsets.only(top: 16),
                   child: ChecklistTab(),

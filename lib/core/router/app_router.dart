@@ -6,6 +6,7 @@ import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/clients/presentation/pages/clients_page.dart';
 import '../../features/projects/presentation/pages/projects_page.dart';
 import '../../features/content_planning/presentation/pages/content_planning_page.dart';
+import '../../features/content_planning/presentation/pages/teleprompter_page.dart';
 import '../../features/ai_assistant/presentation/pages/ai_assistant_page.dart';
 import '../../features/financial/presentation/pages/financial_page.dart';
 import '../../features/equipment/presentation/pages/equipment_page.dart';
@@ -51,6 +52,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/content',
             builder: (context, state) => const ContentPlanningPage(),
+          ),
+          GoRoute(
+            path: '/teleprompter',
+            builder: (context, state) => const TeleprompterPage(),
           ),
           GoRoute(
             path: '/ai-assistant',

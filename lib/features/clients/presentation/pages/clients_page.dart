@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../shared/widgets/animated_state_switcher.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../shared/widgets/module_scaffold.dart';
 import '../providers/clients_provider.dart';
@@ -27,29 +28,33 @@ class ClientsPage extends ConsumerWidget {
           label: const Text('Novo cliente'),
         ),
       ],
-      body: clients.isEmpty
-          ? const EmptyState(
-              icon: Icons.groups_outlined,
-              title: 'Nenhum cliente cadastrado ainda',
-              message:
-                  'Cadastre seu primeiro cliente para começar o briefing\ninteligente e gerar uma estratégia sob medida.',
-            )
-          : ListView.builder(
-              itemCount: clients.length,
-              itemBuilder: (context, index) {
-                final client = clients[index];
-                return ClientCard(
-                  client: client,
-                  onEdit: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => NewClientWizardPage(existingClient: client),
+      body: AnimatedStateSwitcher(
+        stateKey: clients.isEmpty,
+        child: clients.isEmpty
+            ? const EmptyState(
+                icon: Icons.groups_outlined,
+                title: 'Nenhum cliente cadastrado ainda',
+                message:
+                    'Cadastre seu primeiro cliente para começar o briefing\ninteligente e gerar uma estratégia sob medida.',
+              )
+            : ListView.builder(
+                itemCount: clients.length,
+                itemBuilder: (context, index) {
+                  final client = clients[index];
+                  return ClientCard(
+                    client: client,
+                    onEdit: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            NewClientWizardPage(existingClient: client),
+                      ),
                     ),
-                  ),
-                  onDelete: () =>
-                      ref.read(clientsProvider.notifier).remove(client.id),
-                );
-              },
-            ),
+                    onDelete: () =>
+                        ref.read(clientsProvider.notifier).remove(client.id),
+                  );
+                },
+              ),
+      ),
     );
   }
 }

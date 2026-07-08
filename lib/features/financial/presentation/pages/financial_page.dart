@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../../../../shared/widgets/animated_state_switcher.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../shared/widgets/module_scaffold.dart';
 import '../providers/financial_provider.dart';
@@ -43,22 +44,25 @@ class FinancialPage extends ConsumerWidget {
           SummaryCards(totals: totals),
           const SizedBox(height: AppSpacing.lg),
           Expanded(
-            child: transactions.isEmpty
-                ? const EmptyState(
-                    icon: Icons.payments_outlined,
-                    title: 'Nenhum lançamento registrado',
-                    message:
-                        'Registre receitas e despesas para acompanhar seu\nfluxo de caixa em tempo real.',
-                  )
-                : ListView.builder(
-                    itemCount: transactions.length,
-                    itemBuilder: (context, index) => TransactionTile(
-                      transaction: transactions[index],
-                      onDelete: () => ref
-                          .read(financialTransactionsProvider.notifier)
-                          .remove(transactions[index].id),
+            child: AnimatedStateSwitcher(
+              stateKey: transactions.isEmpty,
+              child: transactions.isEmpty
+                  ? const EmptyState(
+                      icon: Icons.payments_outlined,
+                      title: 'Nenhum lançamento registrado',
+                      message:
+                          'Registre receitas e despesas para acompanhar seu\nfluxo de caixa em tempo real.',
+                    )
+                  : ListView.builder(
+                      itemCount: transactions.length,
+                      itemBuilder: (context, index) => TransactionTile(
+                        transaction: transactions[index],
+                        onDelete: () => ref
+                            .read(financialTransactionsProvider.notifier)
+                            .remove(transactions[index].id),
+                      ),
                     ),
-                  ),
+            ),
           ),
         ],
       ),

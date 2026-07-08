@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/navigation/nav_items.dart';
+import 'animated_page_container.dart';
 
 /// Casca de navegação adaptativa do VisionFlow.
 ///
@@ -24,13 +25,19 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= 900;
 
+    // Anima a troca de tela sempre que a rota muda.
+    final animatedChild = AnimatedPageContainer(
+      transitionKey: currentPath,
+      child: child,
+    );
+
     if (isWide) {
       return Scaffold(
         body: Row(
           children: [
             _SideRail(currentPath: currentPath, onNavigate: onNavigate),
             const VerticalDivider(width: 1),
-            Expanded(child: child),
+            Expanded(child: animatedChild),
           ],
         ),
       );
@@ -42,7 +49,7 @@ class AppShell extends StatelessWidget {
         : -1;
 
     return Scaffold(
-      body: child,
+      body: animatedChild,
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex < 0 ? 0 : selectedIndex,
         onDestinationSelected: (index) {
